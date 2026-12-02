@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from AccountApp.models import *
+from AppointmentApp.admin import AppointmentInline
 
 # Register your models here.
 @admin.register(Doctor)
@@ -16,6 +17,7 @@ class PatientAdmin(admin.ModelAdmin):
     ordering = ('username',)
     search_fields = ('username','national_id')
     list_filter = ('national_id',)
+    inlines = [AppointmentInline]
 
 @admin.register(Speciality)
 class SpecialityAdmin(admin.ModelAdmin):
