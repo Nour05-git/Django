@@ -15,3 +15,6 @@ class Appointment(models.Model):
     updatedAt= models.DateTimeField(auto_now=True)
     doctor= models.ForeignKey('AccountApp.Doctor', on_delete=models.CASCADE,null=True, blank=True)
     patient= models.ForeignKey('AccountApp.Patient', on_delete=models.CASCADE,null=True, blank=True)
+    class Meta:
+        verbose_name = 'Appointment'
+        verbose_name_plural = 'Appointments'
